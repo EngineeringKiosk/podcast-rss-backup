@@ -7,7 +7,7 @@ Usage: generate-headers-json.py <response_headers_file> <rss_url> <http_code> <o
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 def parse_response_headers(headers_file: str) -> dict:
@@ -39,9 +39,7 @@ def generate_headers_json(
     }
 
     return {
-        "backup_timestamp": datetime.now(timezone.utc)
-        .isoformat()
-        .replace("+00:00", "Z"),
+        "backup_timestamp": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "url": rss_url,
         "request": {"method": "GET", "headers": request_headers},
         "response": {"http_code": http_code, "headers": response_headers},
