@@ -143,7 +143,7 @@ if [[ ! -s "$BACKUP_FILE" ]]; then
 fi
 
 # Verify the file looks like XML (basic check)
-if ! head -c 100 "$BACKUP_FILE" | grep -q "<?xml\|<rss\|<feed"; then
+if ! grep -q "<?xml\|<rss\|<feed" < <(head -c 100 "$BACKUP_FILE"); then
     error "Downloaded content does not appear to be valid XML/RSS"
     rm -f "$BACKUP_FILE"
     exit 1
